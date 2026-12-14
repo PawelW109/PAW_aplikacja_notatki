@@ -5,7 +5,7 @@ const express = require("express");
 const cors = require("cors");
 
 const authRoutes = require("./routes/authRoutes");
-// const userRoutes = require("./routes/userRoutes");
+const userRoutes = require("./routes/userRoutes");
 // const noteRoutes = require("./routes/noteRoutes");
 // const groupRoutes = require("./routes/groupRoutes");
 
@@ -19,7 +19,7 @@ app.get("/api/test", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
-// app.use("/api/users", userRoutes);
+app.use("/api/users", userRoutes);
 // app.use("/api/notes", noteRoutes);
 // app.use("/api/groups", groupRoutes);
 

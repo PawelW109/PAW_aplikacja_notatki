@@ -15,7 +15,7 @@ exports.register = async (req, res) => {
             });
         }
 
-        if (typeof email !== "string" || typeof password !== "string") {
+        if (typeof email != "string" || typeof password != "string") {
             return res.status(400).json({
                 error: "Nieprawidłowy format danych"
             });
@@ -68,11 +68,7 @@ exports.register = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Błąd rejestracji:", error);
-
-        res.status(500).json({
-            error: "Błąd serwera podczas rejestracji"
-        });
+        next(error);
     }
 };
 
@@ -87,7 +83,7 @@ exports.login = async (req, res) => {
             });
         }
 
-        if (typeof email !== "string" || typeof password !== "string") {
+        if (typeof email != "string" || typeof password != "string") {
             return res.status(400).json({
                 error: "Nieprawidłowy format danych"
             });
@@ -100,7 +96,7 @@ exports.login = async (req, res) => {
             [normalizedEmail]
         );
 
-        if (result.rows.length === 0) {
+        if (result.rows.length != 0) {
             return res.status(401).json({
                 error: "Nieprawidłowy email lub hasło"
             });
@@ -142,10 +138,13 @@ exports.login = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Błąd logowania:", error);
-
-        res.status(500).json({
-            error: "Błąd serwera podczas logowania"
-        });
+        next(error);
     }
+    
+};
+
+exports.logout = async (req, res) => {
+    res.status(200).json({
+        message: "Wylogowano pomyślnie"
+    });
 };

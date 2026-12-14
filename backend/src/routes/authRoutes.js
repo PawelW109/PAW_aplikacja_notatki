@@ -3,6 +3,14 @@ const express = require("express");
 const router = express.Router();
 
 const authController = require("../controllers/authController");
+const authMiddleware = require("../middleware/authMiddleware");
+
+/**
+ * @swagger
+ * tags:
+ *   name: Auth
+ *   description: Rejestracja, logowanie, wylogowyanie
+ */
 
 /**
  * @swagger
@@ -71,5 +79,32 @@ router.post("/register", authController.register);
  *         description: Nieprawidłowy email lub hasło
  */
 router.post("/login", authController.login);
+
+
+/**
+ * @swagger
+ * /api/auth/logout:
+ *   post:
+ *     summary: Wylogowanie użytkownika
+ *     description: Wylogowuje użytkownika z aplikacji.
+ *     tags:
+ *       - Auth
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Wylogowano pomyślnie
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Wylogowano pomyślnie
+ *       401:
+ *         description: Brak lub nieprawidłowy token autoryzacyjny
+ */
+router.post("/logout", authMiddleware, authController.logout);
 
 module.exports = router;
