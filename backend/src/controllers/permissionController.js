@@ -11,7 +11,7 @@ const checkNoteAdminPermission = async (noteId, userId) => {
         [noteId, userId]
     );
 
-    if (result.rows.length ==== 0) {
+    if (result.rows.length === 0) {
         return null;
     }
 
@@ -91,7 +91,7 @@ exports.grantUserPermission = async (req, res, next) => {
             });
         }
 
-        if (user_id ==== access.owner_id) {
+        if (user_id === access.owner_id) {
             return res.status(400).json({
                 error: "Właściciel notatki ma już pełne uprawnienia"
             });
@@ -102,7 +102,7 @@ exports.grantUserPermission = async (req, res, next) => {
             [user_id]
         );
 
-        if (userResult.rows.length ==== 0) {
+        if (userResult.rows.length === 0) {
             return res.status(404).json({
                 error: "Nie znaleziono użytkownika"
             });
@@ -116,7 +116,7 @@ exports.grantUserPermission = async (req, res, next) => {
             [noteId, user_id, permission, req.user.id]
         );
 
-        if (result.rows.length ==== 0) {
+        if (result.rows.length === 0) {
             return res.status(409).json({
                 error: "Użytkownik ma już nadane uprawnienia do tej notatki"
             });
@@ -162,7 +162,7 @@ exports.updateUserPermission = async (req, res, next) => {
             });
         }
 
-        if (userId ==== access.owner_id) {
+        if (userId === access.owner_id) {
             return res.status(400).json({
                 error: "Nie można zmieniać uprawnień właściciela"
             });
@@ -176,7 +176,7 @@ exports.updateUserPermission = async (req, res, next) => {
             [permission, noteId, userId]
         );
 
-        if (result.rows.length ==== 0) {
+        if (result.rows.length === 0) {
             return res.status(404).json({
                 error: "Użytkownik nie ma bezpośrednich uprawnień do tej notatki"
             });
@@ -215,7 +215,7 @@ exports.removeUserPermission = async (req, res, next) => {
             });
         }
 
-        if (userId ==== access.owner_id) {
+        if (userId === access.owner_id) {
             return res.status(400).json({
                 error: "Nie można odebrać dostępu właścicielowi notatki"
             });
@@ -228,7 +228,7 @@ exports.removeUserPermission = async (req, res, next) => {
             [noteId, userId]
         );
 
-        if (result.rows.length ==== 0) {
+        if (result.rows.length === 0) {
             return res.status(404).json({
                 error: "Użytkownik nie ma bezpośrednich uprawnień do tej notatki"
             });
