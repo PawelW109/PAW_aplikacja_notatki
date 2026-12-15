@@ -3,7 +3,7 @@ const db = require("../config/database");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
-exports.register = async (req, res) => {
+exports.register = async (req, res, next) => {
     try {
         const { email, password, first_name, last_name } = req.body;
 
@@ -73,7 +73,7 @@ exports.register = async (req, res) => {
 };
 
 
-exports.login = async (req, res) => {
+exports.login = async (req, res, next) => {
     try {
         const { email, password } = req.body;
 
@@ -96,7 +96,7 @@ exports.login = async (req, res) => {
             [normalizedEmail]
         );
 
-        if (result.rows.length != 0) {
+        if (result.rows.length == 0) {
             return res.status(401).json({
                 error: "Nieprawidłowy email lub hasło"
             });
@@ -114,7 +114,8 @@ exports.login = async (req, res) => {
                 error: "Nieprawidłowy email lub hasło"
             });
         }
-
+        console.log(user)
+        console.log(process.env.JWT_SECRET)
         const token = jwt.sign(
             {
                 id: user.id,

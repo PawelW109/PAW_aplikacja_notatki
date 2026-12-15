@@ -5,6 +5,8 @@ const router = express.Router();
 const userController = require("../controllers/userController");
 const authMiddleware = require("../middleware/authMiddleware");
 
+router.use(authMiddleware);
+
 /**
  * @swagger
  * tags:
@@ -54,7 +56,7 @@ const authMiddleware = require("../middleware/authMiddleware");
  *       404:
  *         description: Nie znaleziono użytkownika
  */
-router.get("/me", authMiddleware, userController.getMe);
+router.get("/me", userController.getMe);
 
 
 /**
@@ -94,7 +96,7 @@ router.get("/me", authMiddleware, userController.getMe);
  *       409:
  *         description: Podany adres email jest już zajęty
  */
-router.put("/me", authMiddleware, userController.updateMe);
+router.put("/me", userController.updateMe);
 
 
 /**
@@ -134,6 +136,6 @@ router.put("/me", authMiddleware, userController.updateMe);
  *       404:
  *         description: Nie znaleziono użytkownika
  */
-router.put("/me/password", authMiddleware, userController.updatePassword);
+router.put("/me/password", userController.updatePassword);
 
 module.exports = router;

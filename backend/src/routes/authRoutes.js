@@ -105,6 +105,6 @@ router.post("/login", authController.login);
  *       401:
  *         description: Brak lub nieprawidłowy token autoryzacyjny
  */
-router.post("/logout", authMiddleware, authController.logout);
+router.post("/logout", authController.logout);
 
 module.exports = router;

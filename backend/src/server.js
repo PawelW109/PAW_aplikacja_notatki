@@ -6,8 +6,11 @@ const cors = require("cors");
 
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
-// const noteRoutes = require("./routes/noteRoutes");
+const noteRoutes = require("./routes/noteRoutes");
 // const groupRoutes = require("./routes/groupRoutes");
+
+const errorMiddleware = require("./middleware/errorMiddleware");
+
 
 const app = express();
 
@@ -20,13 +23,15 @@ app.get("/api/test", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
-// app.use("/api/notes", noteRoutes);
+app.use("/api/notes", noteRoutes);
 // app.use("/api/groups", groupRoutes);
 
 const swaggerUi = require("swagger-ui-express");
 const swaggerDocument = require("./docs/swagger");
 
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+
+app.use(errorMiddleware);
 
 const PORT = process.env.PORT || 3000;
 
