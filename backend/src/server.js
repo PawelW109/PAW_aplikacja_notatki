@@ -8,6 +8,8 @@ const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const noteRoutes = require("./routes/noteRoutes");
 // const groupRoutes = require("./routes/groupRoutes");
+const permissionRoutes = require("./routes/permissionRoutes");
+
 
 const errorMiddleware = require("./middleware/errorMiddleware");
 
@@ -24,6 +26,7 @@ app.get("/api/test", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/notes", noteRoutes);
+app.use("/api/notes", permissionRoutes);
 // app.use("/api/groups", groupRoutes);
 
 const swaggerUi = require("swagger-ui-express");
