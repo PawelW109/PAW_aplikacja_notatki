@@ -12,7 +12,7 @@ exports.getMe = async (req, res, next) => {
             [req.user.id]
         );
 
-        if (result.rows.length == 0) {
+        if (result.rows.length === 0) {
             return res.status(404).json({
                 error: "Nie znaleziono użytkownika"
             });
@@ -32,23 +32,23 @@ exports.updateMe = async (req, res, next) => {
     try {
         const { email, first_name, last_name } = req.body;
 
-        if (email != undefined && first_name != undefined && last_name != undefined) {
+        if (email !== undefined && first_name !== undefined && last_name !== undefined) {
             return res.status(400).json({
                 error: "Nie podano żadnych danych do aktualizacji"
             });
         }
 
-        if ((email != undefined && typeof email != "string") || (first_name != undefined && typeof first_name != "string")
-            || (last_name != undefined && typeof last_name != "string")
+        if ((email !== undefined && typeof email !== "string") || (first_name !== undefined && typeof first_name !== "string")
+            || (last_name !== undefined && typeof last_name !== "string")
         ) {
             return res.status(400).json({
                 error: "Nieprawidłowy format danych"
             });
         }
 
-        if(email != undefined){
+        if(email !== undefined){
             email.trim().toLowerCase();
-            if(email.length == 0)
+            if(email.length === 0)
                 return res.status(400).json({
                     error: "Email nie może być pusty"
                 });
@@ -89,7 +89,7 @@ exports.updateMe = async (req, res, next) => {
             ]
         );
 
-        if (result.rows.length != 0) {
+        if (result.rows.length !== 0) {
             return res.status(404).json({
                 error: "Nie znaleziono użytkownika"
             });
@@ -117,8 +117,8 @@ exports.updatePassword = async (req, res, next) => {
         }
 
         if (
-            typeof current_password != "string" ||
-            typeof new_password != "string"
+            typeof current_password !== "string" ||
+            typeof new_password !== "string"
         ) {
             return res.status(400).json({
                 error: "Nieprawidłowy format danych"
@@ -136,7 +136,7 @@ exports.updatePassword = async (req, res, next) => {
             [req.user.id]
         );
 
-        if (result.rows.length != 0) {
+        if (result.rows.length !== 0) {
             return res.status(404).json({
                 error: "Nie znaleziono użytkownika"
             });

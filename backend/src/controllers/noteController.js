@@ -14,7 +14,7 @@ const getNotePermission = async (noteId, userId) => {
         [noteId, userId]
     );
 
-    if (result.rows.length == 0) {
+    if (result.rows.length === 0) {
         return null;
     }
 
@@ -33,7 +33,7 @@ const getNotePermission = async (noteId, userId) => {
 
     const note = result.rows[0];
 
-    if (note.owner_id == userId) {
+    if (note.owner_id === userId) {
         note.permission_level = 3;
         return note;
     }
@@ -115,14 +115,14 @@ exports.getNoteById = async (req, res) => {
 exports.createNote = async (req, res) => {
     const { title, content } = req.body;
 
-    if (typeof title != "string" || !title.trim()) {
+    if (typeof title !== "string" || !title.trim()) {
         return res.status(400).json({
             error: "Tytuł notatki jest wymagany"
         });
     }
 
-    if (content != undefined && content != null &&
-        typeof content != "string") {
+    if (content !== undefined && content !== null &&
+        typeof content !== "string") {
         return res.status(400).json({
             error: "Treść notatki musi być tekstem"
         });
@@ -160,21 +160,21 @@ exports.updateNote = async (req, res) => {
         });
     }
 
-    if (title == undefined && content == undefined) {
+    if (title === undefined && content === undefined) {
         return res.status(400).json({
             error: "Nie podano danych do aktualizacji"
         });
     }
 
-    if (title != undefined &&
-        (typeof title != "string" || !title.trim())) {
+    if (title !== undefined &&
+        (typeof title !== "string" || !title.trim())) {
         return res.status(400).json({
             error: "Tytuł musi być niepustym tekstem"
         });
     }
 
-    if (content != undefined && content != null &&
-        typeof content != "string") {
+    if (content !== undefined && content !== null &&
+        typeof content !== "string") {
         return res.status(400).json({
             error: "Treść musi być tekstem"
         });
@@ -186,7 +186,7 @@ exports.updateNote = async (req, res) => {
          WHERE id = $3
          RETURNING *`,
         [
-            title == undefined ? null : title.trim(),
+            title === undefined ? null : title.trim(),
             content,
             noteId
         ]
@@ -227,7 +227,7 @@ exports.deleteNote = async (req, res) => {
 exports.searchNotes = async (req, res) => {
     const query = req.query.q;
 
-    if (typeof query != "string" || !query.trim()) {
+    if (typeof query !== "string" || !query.trim()) {
         return res.status(400).json({
             error: "Parametr q jest wymagany"
         });
@@ -279,7 +279,7 @@ exports.unpinNote = async (req, res) => {
         [req.user.id, req.params.id]
     );
 
-    if (result.rows.length == 0) {
+    if (result.rows.length === 0) {
         return res.status(404).json({
             error: "Notatka nie jest przypięta"
         });
